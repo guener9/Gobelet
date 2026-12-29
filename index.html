@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>...</title>
+<style>
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#fff; color:#111; font-family:system-ui, sans-serif; text-align:center; padding:24px; box-sizing:border-box; }
+  #phrase { font-size:clamp(28px, 7vw, 54px); font-weight:600; line-height:1.25; max-width:20ch; }
+  button { margin-top:40px; font-size:18px; padding:12px 28px; border:2px solid #111; border-radius:999px; background:#fff; cursor:pointer; }
+  button:active { background:#111; color:#fff; }
+</style>
+</head>
+<body>
+<div id="phrase"></div>
+<button id="encore" type="button">Encore ?</button>
+<script>
+const phrases = [
+  "Tu viens de scanner ça. T'as perdu ton temps.",
+  "Bravo, tu as trouvé le QR code caché. Ta récompense : cette phrase.",
+  "Il n'y a rien à gagner ici. Mais merci d'avoir essayé.",
+  "Ce gobelet ne contient aucun secret. Juste de la boisson.",
+  "Tu es officiellement l'invité le plus curieux de la soirée.",
+  "Scanner un gobelet, c'est un niveau de curiosité qu'on respecte.",
+  "Rien à voir ici, retourne danser.",
+  "Tu t'attendais à quoi, exactement ?"
+];
+const rare = "Gagné ! Va réclamer un verre au marié.";
+function tirer() {
+  const el = document.getElementById("phrase");
+  if (Math.random() < 1/20) { el.textContent = rare; return; }
+  el.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+}
+document.getElementById("encore").addEventListener("click", tirer);
+tirer();
+</script>
+</body>
+</html>
