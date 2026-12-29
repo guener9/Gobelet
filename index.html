@@ -89,8 +89,10 @@ function afficher(texte) {
   const span = document.createElement("span");
   span.className = "smiley"; span.textContent = smiley;
   if (texte.startsWith("ET...")) {
-    el.textContent = "ET...";
-    setTimeout(() => { el.textContent = texte + " "; el.appendChild(span); }, 1100);
+    el.textContent = texte;
+    el.appendChild(document.createElement("br"));
+    span.textContent = "🤔";
+    el.appendChild(span);
   } else {
     el.textContent = texte + " ";
     el.appendChild(span);
