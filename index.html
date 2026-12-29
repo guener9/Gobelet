@@ -18,9 +18,7 @@
 </style>
 </head>
 <body>
-<div id="secret">Tu as trouvé le secret du gobelet...</div>
 <div id="phrase"></div>
-<button id="reveler" type="button">Révéler ma phrase</button>
 <button id="encore" type="button" title="Changer de phrase (tests)">↻ Bouton à supprimer</button>
 <div id="monogramme">N &amp; L · 21.08.2027</div>
 <script>
@@ -43,10 +41,10 @@ function confettis() {
   document.body.appendChild(c);
   const ctx = c.getContext("2d");
   const couleurs = ["#e63946","#f4a261","#2a9d8f","#4361ee","#ffbe0b","#8338ec"];
-  const morceaux = Array.from({length:150}, () => ({
-    x: Math.random()*c.width, y: -20 - Math.random()*c.height*0.5,
+  const morceaux = Array.from({length:260}, () => ({
+    x: Math.random()*c.width, y: -20 - Math.random()*c.height*1.4,
     w: 6+Math.random()*6, h: 8+Math.random()*8,
-    vy: 2+Math.random()*3, vx: -1.5+Math.random()*3,
+    vy: 1.6+Math.random()*2.4, vx: -1.5+Math.random()*3,
     rot: Math.random()*Math.PI, vr: -0.1+Math.random()*0.2,
     couleur: couleurs[Math.floor(Math.random()*couleurs.length)]
   }));
@@ -59,12 +57,10 @@ function confettis() {
       ctx.fillStyle = m.couleur; ctx.fillRect(-m.w/2,-m.h/2,m.w,m.h);
       ctx.restore();
     }
-    if (t - debut < 3500) requestAnimationFrame(animer); else c.remove();
+    if (t - debut < 7000) requestAnimationFrame(animer); else c.remove();
   })(debut);
 }
 function afficher(texte) {
-  document.getElementById("secret").style.display = "none";
-  document.getElementById("reveler").style.display = "none";
   const el = document.getElementById("phrase");
   el.textContent = texte;
   el.className = texte === rare ? "dore" : "";
@@ -81,7 +77,7 @@ function tirer() {
 let deja = null;
 try { deja = localStorage.getItem("phrase-gobelet"); } catch (e) {}
 if (!deja) deja = tirer();
-document.getElementById("reveler").addEventListener("click", () => afficher(deja));
+afficher(deja);
 document.getElementById("encore").addEventListener("click", () => { deja = tirer(); afficher(deja); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
