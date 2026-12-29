@@ -42,14 +42,18 @@ const phrases = [
   "Dernier verre avant de danser.",
   "Levez vos verres, baissez vos téléphones.",
   "Ce gobelet te juge. Il dit que tu devrais aller danser.",
-  "Bravo, tu es le seul invité qui lit les gobelets. Bel esprit."
+  "Bravo, tu es le seul invité qui lit les gobelets. Bel esprit.",
+  "Sur un malentendu, tu peux aller danser.",
+  "Attention, tu vas te froisser un muscle à force de lever ton gobelet."
 ];
 const emojis = {
-  "En scannant ceci": "🧹", "Si tu scannes ça": "💧", "Bravo, tu viens de perdre": "⏰",
-  "Tu viens de scanner": "🙈", "Il n'y a rien à gagner": "🎁", "Ce gobelet ne contient": "🥤",
-  "Tu es officiellement": "🕵️", "Scanner un gobelet": "👀", "Rien à voir ici": "💃",
-  "Ce QR code ne mène": "🪩", "Félicitations, tu as scanné": "🏆",
-  "Il paraît que le marié": "🦶", "Tu cherches un trésor": "🗺️", "Officiellement, tu n'as": "🤫", "Dernier verre": "🍸", "Levez vos verres": "📵", "Ce gobelet te juge": "😏", "Bravo, tu es le seul": "📖"
+  "En scannant ceci": "😜", "Si tu scannes ça": "😅", "Bravo, tu viens de perdre": "🤣",
+  "Tu viens de scanner": "🙃", "Il n'y a rien à gagner": "😁", "Ce gobelet ne contient": "😆",
+  "Tu es officiellement": "🤪", "Scanner un gobelet": "😂", "Rien à voir ici": "🥳",
+  "Ce QR code ne mène": "😜", "Félicitations, tu as scanné": "🤣",
+  "Il paraît que le marié": "😆", "Tu cherches un trésor": "😁", "Officiellement, tu n'as": "🤫",
+  "Dernier verre": "😉", "Levez vos verres": "😄", "Ce gobelet te juge": "😏",
+  "Bravo, tu es le seul": "😂", "Sur un malentendu": "🤪", "Attention, tu vas te froisser": "😅"
 };
 const rare = "Tu es chanceux ! Tu as le droit de choisir ta chanson. Va voir le DJ et montre-lui cet écran.";
 function confettis() {
@@ -80,7 +84,7 @@ function confettis() {
 }
 function afficher(texte) {
   document.getElementById("emoji").textContent =
-    texte === rare ? "🎉" : (Object.entries(emojis).find(([d]) => texte.startsWith(d)) || [,"🥂"])[1];
+    texte === rare ? "🎉" : (Object.entries(emojis).find(([d]) => texte.startsWith(d)) || [,"😂"])[1];
   const el = document.getElementById("phrase");
   el.textContent = texte;
   el.className = texte === rare ? "dore" : "";
