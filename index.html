@@ -27,13 +27,46 @@ const phrases = [
   "Rien à voir ici, retourne danser."
 ];
 const rare = "Gagné ! Va réclamer un verre au marié.";
+function confettis() {
+  const c = document.createElement("canvas");
+  c.style.cssText = "position:fixed;inset:0;pointer-events:none";
+  c.width = innerWidth; c.height = innerHeight;
+  document.body.appendChild(c);
+  const ctx = c.getContext("2d");
+  const couleurs = ["#e63946","#f4a261","#2a9d8f","#4361ee","#ffbe0b","#8338ec"];
+  const morceaux = Array.from({length:150}, () => ({
+    x: Math.random()*c.width, y: -20 - Math.random()*c.height*0.5,
+    w: 6+Math.random()*6, h: 8+Math.random()*8,
+    vy: 2+Math.random()*3, vx: -1.5+Math.random()*3,
+    rot: Math.random()*Math.PI, vr: -0.1+Math.random()*0.2,
+    couleur: couleurs[Math.floor(Math.random()*couleurs.length)]
+  }));
+  const debut = performance.now();
+  (function animer(t) {
+    ctx.clearRect(0,0,c.width,c.height);
+    for (const m of morceaux) {
+      m.x += m.vx; m.y += m.vy; m.rot += m.vr;
+      ctx.save(); ctx.translate(m.x,m.y); ctx.rotate(m.rot);
+      ctx.fillStyle = m.couleur; ctx.fillRect(-m.w/2,-m.h/2,m.w,m.h);
+      ctx.restore();
+    }
+    if (t - debut < 3500) requestAnimationFrame(animer); else c.remove();
+  })(debut);
+}
+function afficher(texte) {
+  document.getElementById("phrase").textContent = texte;
+  if (texte === rare) confettis();
+}
 function tirer() {
-  const el = document.getElementById("phrase");
-  if (Math.random() < 1/20) { el.textContent = rare; return; }
-  el.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+  const texte = Math.random() < 1/20 ? rare
+    : phrases[Math.floor(Math.random() * phrases.length)];
+  try { localStorage.setItem("phrase-gobelet", texte); } catch (e) {}
+  afficher(texte);
 }
 document.getElementById("encore").addEventListener("click", tirer);
-tirer();
+let deja = null;
+try { deja = localStorage.getItem("phrase-gobelet"); } catch (e) {}
+if (deja) afficher(deja); else tirer();
 </script>
 </body>
 </html>
